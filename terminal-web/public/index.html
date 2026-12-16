@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDX Desk — Belajar Saham dari Data Pasar</title>
+<meta name="description" content="Belajar dasar saham: indeks, fundamental, teknikal, dan risiko. Materinya memakai harga IHSG dan emiten BEI yang berjalan, berita CNBC, dan video resmi IDX.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23000'/><path d='M7 21l5-6 4 3 6-8' stroke='%23ffd400' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Albert+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="/"><span class="logo-mark">◆</span><span class="logo-text">IDX<span>/</span>DESK</span></a>
+  <nav class="site-nav" aria-label="Navigasi">
+    <a href="#materi">Materi</a>
+    <a href="#fitur">Fitur Terminal</a>
+    <a href="#harga">Harga</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="header-cta" id="authButtons">
+    <button class="btn btn-ghost" data-auth="login" type="button">Masuk</button>
+    <button class="btn btn-yellow" data-auth="signup" type="button">Daftar</button>
+  </div>
+  <div class="user-chip" id="userChip" hidden>
+    <span class="avatar" id="userAvatar">U</span>
+    <span class="user-name" id="userName">Pengguna</span>
+    <a class="btn btn-yellow btn-sm" href="/terminal">Buka Terminal</a>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Keluar</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-copy">
+    <span class="hero-badge"><span class="live-dot"></span> IHSG hari ini: <b id="heroIhsg">memuat…</b></span>
+    <h1>Belajar Saham<br><span class="hl">dari Harga yang Berjalan</span></h1>
+    <p class="hero-sub">Materi dasar disajikan singkat, dengan contoh dari harga IHSG dan emiten BEI yang sedang bergerak. Kamu bisa membaca chart dan berita pasar hari ini tanpa harus punya modal dulu.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-yellow btn-lg" data-auth="signup" type="button">Buat Akun Gratis</button>
+      <a class="btn btn-outline btn-lg" href="#materi">Lihat Materi</a>
+    </div>
+    <p class="hero-note">Tidak perlu kartu kredit. Kalau belum mau daftar, ada tombol akun demo di form login.</p>
+    <div class="hero-stats">
+      <div><b>955</b><span>Emiten tercatat di BEI</span></div>
+      <div><b>20</b><span>Watchlist di terminal</span></div>
+      <div><b>6</b><span>Modul belajar dan kuis</span></div>
+      <div><b>2</b><span>Kanal YouTube resmi IDX</span></div>
+    </div>
+  </div>
+
+  <div class="hero-preview" aria-label="Pratinjau terminal">
+    <div class="preview-head"><span class="pdot r"></span><span class="pdot y"></span><span class="pdot g"></span><span class="preview-title">CONTOH TAMPILAN TERMINAL</span><span class="preview-live">LIVE</span></div>
+    <div class="preview-body">
+      <table class="preview-table">
+        <thead><tr><th>EMITEN</th><th>HARGA</th><th>PERUBAHAN</th></tr></thead>
+        <tbody>
+          <tr data-pv-row="IHSG"><td>IHSG</td><td class="pv-price">—</td><td class="pv-pct">—</td></tr>
+          <tr data-pv-row="BBCA"><td>BBCA</td><td class="pv-price">—</td><td class="pv-pct">—</td></tr>
+          <tr data-pv-row="BBRI"><td>BBRI</td><td class="pv-price">—</td><td class="pv-pct">—</td></tr>
+          <tr data-pv-row="TLKM"><td>TLKM</td><td class="pv-price">—</td><td class="pv-pct">—</td></tr>
+          <tr data-pv-row="GOTO"><td>GOTO</td><td class="pv-price">—</td><td class="pv-pct">—</td></tr>
+        </tbody>
+      </table>
+      <canvas id="previewChart" width="640" height="220" aria-label="Grafik contoh BBCA"></canvas>
+      <p class="preview-cap">Chart BBCA.JK satu bulan terakhir. Angka di atas diambil dari API yang sama dengan terminal.</p>
+    </div>
+    <div class="preview-lock"><button class="btn btn-yellow" data-auth="signup" type="button">Daftar untuk Membuka Terminal</button></div>
+  </div>
+</section>
+
+<div class="ticker-strip" aria-hidden="true"><span>BBCA · BBRI · BMRI · BBNI · TLKM · ASII · AMMN · ADRO · GOTO · INCO · ANTM · MEDC · KLBF · ICBP · UNTR · TPIA · BRPT</span></div>
+
+<!-- KENAPA -->
+<section class="section" id="kenapa">
+  <p class="eyebrow">Kenapa IDX/DESK</p>
+  <h2>Materi yang Contohnya dari Pasar Hari Ini</h2>
+  <p class="section-sub">Teori tanpa contoh cepat lupa. Di sini tiap istilah dijelaskan memakai harga dan berita yang sedang berjalan.</p>
+  <div class="card-grid cols-4">
+    <article class="card"><div class="card-ico">1</div><h3>Data berjalan, bukan gambar contoh</h3><p>Harga IHSG dan emiten diambil dari Yahoo Finance. Berita dari CNBC Indonesia. Video dari dua kanal resmi IDX di YouTube. Masing-masing diperbarui dari sumbernya.</p></article>
+    <article class="card"><div class="card-ico">2</div><h3>Mulai dari istilah paling dasar</h3><p>1 lot sama dengan 100 lembar. PER adalah harga saham dibagi laba per lembar. Istilah seperti ini dijelaskan dengan angka rupiah, bukan definisi kamus.</p></article>
+    <article class="card"><div class="card-ico">3</div><h3>Video dari kanal resmi bursa</h3><p>Video terbaru Indonesia Stock Exchange dan IDX Channel bisa ditonton langsung di dalam terminal, tanpa membuka YouTube terpisah.</p></article>
+    <article class="card"><div class="card-ico">4</div><h3>Glossary dan kuis singkat</h3><p>Ada daftar istilah yang bisa dicari dan kuis lima soal. Tombol di tiap modul membuka chart emiten yang sedang dibahas.</p></article>
+  </div>
+</section>
+
+<!-- MATERI -->
+<section class="section" id="materi">
+  <p class="eyebrow">Materi</p>
+  <h2>Enam Materi Dasar</h2>
+  <p class="section-sub">Urutan yang disarankan: mulai dari cara kerja indeks, lalu valuasi dan teknikal, ditutup dengan pengelolaan risiko.</p>
+  <div class="card-grid cols-3">
+    <article class="card course"><span class="course-num">01</span><span class="badge">Pemula</span><h3>Membaca IHSG dan Indeks</h3><p>Apa itu IHSG dan LQ45, dan kenapa indeks naik belum tentu berarti semua saham naik.</p><button class="link-btn" data-gate data-next="/terminal#learn" type="button">Mulai materi</button></article>
+    <article class="card course"><span class="course-num">02</span><span class="badge">Pemula</span><h3>Lot, Tick Size, dan Jam Bursa</h3><p>Cara menghitung modal per lot, batas auto reject atas/bawah, dan jam sesi IDX pukul 09.00–16.00 WIB.</p><button class="link-btn" data-gate data-next="/terminal#learn" type="button">Mulai materi</button></article>
+    <article class="card course"><span class="course-num">03</span><span class="badge">Dasar</span><h3>Fundamental: PER, PBV, ROE</h3><p>Tiga rasio yang paling sering dipakai untuk menilai harga, termasuk kapan rasio itu menyesatkan.</p><button class="link-btn" data-gate data-next="/terminal#learn" type="button">Mulai materi</button></article>
+    <article class="card course"><span class="course-num">04</span><span class="badge">Dasar</span><h3>Teknikal: Candlestick dan Tren</h3><p>Cara membaca candlestick, support dan resistance, serta moving average pada chart 1 hari sampai 5 tahun.</p><button class="link-btn" data-gate data-next="/terminal#learn" type="button">Mulai materi</button></article>
+    <article class="card course"><span class="course-num">05</span><span class="badge">Menengah</span><h3>Dividen dan Corporate Action</h3><p>Cum date, ex date, dividend yield, rights issue, dan stock split, supaya tidak salah tanggal.</p><button class="link-btn" data-gate data-next="/terminal#learn" type="button">Mulai materi</button></article>
+    <article class="card course"><span class="course-num">06</span><span class="badge">Menengah</span><h3>Risiko dan Diversifikasi</h3><p>Membatasi risiko per posisi pada 1–2% modal, dan menyebar ke beberapa sektor agar satu sektor turun tidak terlalu terasa.</p><button class="link-btn" data-gate data-next="/terminal#learn" type="button">Mulai materi</button></article>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section class="section" id="fitur">
+  <p class="eyebrow">Fitur</p>
+  <h2>Isi Terminal Setelah Kamu Masuk</h2>
+  <div class="card-grid cols-3">
+    <article class="card feature"><h3>Chart IHSG dan 955 emiten</h3><p>Watchlist 20 saham, daftar gainers dan losers, chart OHLCV dengan crosshair, rentang 1 hari sampai 5 tahun, dan posisi harga terhadap range 52 minggu. Emiten lain bisa dicari dari seluruh daftar BEI.</p></article>
+    <article class="card feature"><h3>Berita dan video pasar</h3><p>Judul berita terbaru dari CNBC Indonesia dan video dari kanal resmi Indonesia Stock Exchange serta IDX Channel, dalam satu halaman yang sama.</p></article>
+    <article class="card feature"><h3>Modul belajar di dalam terminal</h3><p>Enam modul, daftar 16 istilah pasar, dan kuis lima soal. Contoh di materi membuka chart live, bukan gambar yang sudah jadi.</p></article>
+  </div>
+</section>
+
+<!-- CARA MULAI -->
+<section class="section" id="cara">
+  <p class="eyebrow">Cara Mulai</p>
+  <h2>Tiga Langkah</h2>
+  <div class="steps">
+    <div class="step"><span class="step-num">1</span><h3>Buat akun</h3><p>Isi nama, email, dan password. Tidak perlu kartu kredit.</p></div>
+    <div class="step"><span class="step-num">2</span><h3>Masuk</h3><p>Masuk dengan akun yang baru dibuat. Kalau belum mau daftar, ada tombol akun demo di form login.</p></div>
+    <div class="step"><span class="step-num">3</span><h3>Buka terminal</h3><p>Chart live, berita, video, dan semua modul bisa langsung dipakai.</p></div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section class="section" id="harga">
+  <p class="eyebrow">Harga</p>
+  <h2>Semua Fitur Terbuka Setelah Daftar</h2>
+  <div class="pricing">
+    <div class="price-card featured">
+      <span class="price-badge">FULL ACCESS</span>
+      <div class="price-value">Gratis</div>
+      <p class="price-desc">Setelah membuat akun, semua halaman terminal terbuka. Untuk sekarang akun disimpan di browser saja dan belum ada server, jadi gunakan password khusus demo.</p>
+      <ul>
+        <li>Terminal harga IHSG dan emiten</li>
+        <li>Chart 1 hari sampai 5 tahun, pencarian 955 emiten</li>
+        <li>Berita CNBC dan video resmi IDX</li>
+        <li>Enam modul belajar, glossary, dan kuis</li>
+      </ul>
+      <button class="btn btn-yellow btn-lg btn-block" data-auth="signup" type="button">Daftar dan Masuk ke Terminal</button>
+    </div>
+    <div class="price-note">
+      <h3>Kenapa gratis?</h3>
+      <p>IDX/DESK memakai repo open-source <b>idx</b>. Datanya berasal dari sumber publik dan tidak memakai API key berbayar, jadi tidak ada biaya data yang perlu ditutup ke pengguna.</p>
+      <p>Nanti akun bisa dipindah ke server supaya dapat dibuka dari perangkat lain. Untuk sekarang, login hanya berlaku di browser tempat akun dibuat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2>Pertanyaan Umum</h2>
+  <div class="faq-list">
+    <details><summary>Apakah harganya real-time?</summary><p>Harga berasal dari Yahoo Finance dan sifatnya delayed, mengikuti kebijakan sumber tersebut. Terminal memperbaruinya tiap 60 detik. Data tick-per-tick real-time hanya tersedia lewat langganan berbayar.</p></details>
+    <details><summary>Harus punya modal untuk mulai belajar?</summary><p>Tidak. Semua materi dan chart bisa dipakai tanpa membeli apa pun. Kalau nanti mulai membeli saham, perlu diingat satu lot adalah 100 lembar, jadi beberapa emiten bisa dibeli mulai puluhan ribu rupiah. Pelajari risikonya dulu sebelum menaruh uang.</p></details>
+    <details><summary>Apakah ini rekomendasi investasi?</summary><p>Bukan. Isinya edukasi umum, bukan saran beli atau jual. Keputusan investasi tetap menjadi tanggung jawabmu sendiri, dan sebaiknya diverifikasi ke keterbukaan informasi resmi BEI atau emiten terkait.</p></details>
+    <details><summary>Akun saya tersimpan di mana?</summary><p>Belum ada server akun. Nama, email, dan password yang sudah di-hash disimpan di localStorage browser ini. Jangan memakai password yang sama dengan akun penting lain. Tombol akun demo membuat akun contoh di browser yang sama.</p></details>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>Buka terminal dan lihat harga hari ini</h2>
+  <button class="btn btn-dark btn-lg" data-auth="signup" type="button">Daftar Gratis</button>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div><div class="logo"><span class="logo-mark">◆</span><span class="logo-text">IDX<span>/</span>DESK</span></div><p>Belajar saham memakai data BEI: harga, berita, video resmi, dan materi dasar.</p></div>
+    <div><h4>Belajar</h4><a href="#materi">Materi</a><a href="#fitur">Fitur Terminal</a><a href="#faq">FAQ</a></div>
+    <div><h4>Akun</h4><button class="footer-link" data-auth="login" type="button">Masuk</button><button class="footer-link" data-auth="signup" type="button">Daftar</button><a href="/terminal">Buka Terminal</a></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year">2026</span> IDX/DESK — halaman demo edukasi. Data: Yahoo Finance, CNBC Indonesia, YouTube resmi IDX. Bukan rekomendasi investasi.</span></div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="auth-modal" id="authModal" hidden role="dialog" aria-modal="true" aria-label="Masuk atau daftar">
+  <div class="auth-backdrop" data-close-auth></div>
+  <div class="auth-card">
+    <button class="auth-close" id="authClose" type="button" aria-label="Tutup">×</button>
+    <div class="auth-tabs" role="tablist">
+      <button id="tabLogin" type="button" role="tab">Masuk</button>
+      <button id="tabSignup" type="button" role="tab" class="active">Daftar</button>
+    </div>
+
+    <form id="signupForm" class="auth-form" novalidate>
+      <h3>Buat akun baru</h3>
+      <label>Nama lengkap<input id="suName" type="text" autocomplete="name" placeholder="Nama kamu" required></label>
+      <label>Email<input id="suEmail" type="email" autocomplete="email" placeholder="nama@email.com" required></label>
+      <label>Password (minimal 8 karakter)<input id="suPass" type="password" autocomplete="new-password" placeholder="Ketik password" required></label>
+      <label>Ulangi password<input id="suPass2" type="password" autocomplete="new-password" placeholder="Ketik ulang password" required></label>
+      <p class="form-error" id="signupError" hidden></p>
+      <button class="btn btn-yellow btn-lg btn-block" type="submit">Buat Akun dan Masuk</button>
+      <p class="auth-switch">Sudah punya akun? <button type="button" data-switch-tab="login">Masuk</button></p>
+    </form>
+
+    <form id="loginForm" class="auth-form" hidden novalidate>
+      <h3>Masuk ke akunmu</h3>
+      <label>Email<input id="loginEmail" type="email" autocomplete="email" placeholder="nama@email.com" required></label>
+      <label>Password<input id="loginPass" type="password" autocomplete="current-password" placeholder="Ketik password" required></label>
+      <p class="form-error" id="loginError" hidden></p>
+      <button class="btn btn-yellow btn-lg btn-block" type="submit">Masuk</button>
+      <button class="btn btn-outline btn-block demo-btn" id="demoLoginBtn" type="button">Masuk dengan akun demo</button>
+      <p class="auth-switch">Belum punya akun? <button type="button" data-switch-tab="signup">Daftar</button></p>
+    </form>
+
+    <p class="auth-note">Belum ada server akun. Data login disimpan di browser ini saja dan password di-hash. Pakai password khusus demo, jangan yang dipakai di tempat lain.</p>
+  </div>
+</div>
+
+<script src="auth.js" defer></script>
+</body>
+</html>

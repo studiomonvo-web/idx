@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(!localStorage.getItem('idxdesk_session_v1'))location.replace('/?auth=login&next=terminal')}catch(e){}</script>
+<title>IDX Terminal — Market Desk</title>
+<meta name="description" content="Terminal pasar saham Indonesia: harga live IHSG & emiten, berita CNBC, video IDX, dan materi belajar. Gratis, tanpa API key, tanpa AI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0e13'/><path d='M7 21l5-6 4 3 6-8' stroke='%23f5a623' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">◆</div>
+    <div>
+      <div class="brand-name">IDX<span>/</span>DESK</div>
+      <div class="brand-sub">INDONESIA MARKET TERMINAL</div>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Navigasi utama">
+    <a href="#terminal" class="active">Terminal</a>
+    <a href="#video">Video</a>
+    <a href="#learn">Learn</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="clockbox"><span id="clock">--:--:--</span><small>WIB</small></div>
+    <div class="market-status" id="marketStatus"><span class="dot"></span><span>—</span></div>
+    <button class="market-status" id="logoutBtn" type="button" title="Keluar dari akun">Keluar</button>
+  </div>
+</header>
+
+<div class="tape" aria-label="Ticker harga berjalan">
+  <div class="tape-status">MARKET</div>
+  <div class="tape-viewport"><div class="tape-track" id="tapeTrack"><span class="tape-item muted">Memuat data pasar…</span></div></div>
+</div>
+
+<div class="notice" id="notice" hidden></div>
+
+<main id="terminal" class="layout">
+  <!-- Watchlist -->
+  <section class="panel watch-panel" aria-label="Watchlist">
+    <div class="panel-head">
+      <h2>WATCHLIST <span class="panel-tag">IDX · LQ45-ish</span></h2>
+      <span class="fresh" id="watchFresh">—</span>
+    </div>
+    <div class="searchbox">
+      <input id="tickerSearch" type="search" placeholder="Cari emiten… (BBCA, GOTO, Astra)" autocomplete="off" aria-label="Cari emiten">
+      <div id="searchResults" class="search-results" hidden></div>
+    </div>
+    <table class="quote-table">
+      <thead><tr><th>EMITEN</th><th>HARGA</th><th>%</th><th aria-label="Tren 30 hari"></th></tr></thead>
+      <tbody id="watchBody"><tr><td colspan="4" class="muted">Memuat…</td></tr></tbody>
+    </table>
+    <p class="panel-foot">Klik baris untuk chart. Harga: Yahoo Finance (delayed sesuai sumber). <span id="watchSource"></span></p>
+  </section>
+
+  <!-- Chart -->
+  <section class="panel chart-panel" aria-label="Chart harga">
+    <div class="chart-head">
+      <div>
+        <div class="detail-symrow"><h1 id="detailSymbol">BBCA.JK</h1><span id="detailName" class="muted">Bank Central Asia</span></div>
+        <div class="detail-pricerow">
+          <span id="detailPrice" class="big-price">—</span>
+          <span id="detailChange" class="big-change">—</span>
+        </div>
+        <div id="detailMeta" class="muted small">Memuat chart…</div>
+      </div>
+      <div class="ranges" role="group" aria-label="Rentang waktu">
+        <button data-range="1d">1D</button>
+        <button data-range="5d">5D</button>
+        <button data-range="1mo" class="active">1M</button>
+        <button data-range="3mo">3M</button>
+        <button data-range="1y">1Y</button>
+        <button data-range="5y">5Y</button>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="mainChart" aria-label="Grafik harga"></canvas>
+      <div id="chartTip" class="chart-tip" hidden></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>Prev Close</label><b id="statPrev">—</b></div>
+      <div class="stat"><label>Hari Tertinggi</label><b id="statHigh">—</b></div>
+      <div class="stat"><label>Hari Terendah</label><b id="statLow">—</b></div>
+      <div class="stat"><label>Volume</label><b id="statVol">—</b></div>
+      <div class="stat wide">
+        <label>52 Minggu <span id="stat52Text"></span></label>
+        <div class="range52"><div id="w52Fill" class="range52-fill"></div><div id="w52Dot" class="range52-dot"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right rail -->
+  <div class="rail">
+    <section class="panel" aria-label="Indeks global">
+      <div class="panel-head"><h2>INDEKS &amp; PASAR</h2><span class="fresh" id="idxFresh">—</span></div>
+      <ul id="indicesList" class="mini-list"><li class="muted">Memuat…</li></ul>
+    </section>
+    <section class="panel" aria-label="Top gainers dan losers watchlist">
+      <div class="panel-head"><h2>MOVERS <span class="panel-tag">dari watchlist</span></h2></div>
+      <div class="movers">
+        <div><h3 class="up-text">▲ GAINERS</h3><ul id="gainers" class="mini-list compact"></ul></div>
+        <div><h3 class="down-text">▼ LOSERS</h3><ul id="losers" class="mini-list compact"></ul></div>
+      </div>
+    </section>
+    <section class="panel news-panel" aria-label="Berita pasar">
+      <div class="panel-head"><h2>BERITA PASAR</h2><a class="panel-link" href="https://www.cnbcindonesia.com/market" target="_blank" rel="noopener">CNBC ↗</a></div>
+      <ul id="newsList" class="news-list"><li class="muted">Memuat berita…</li></ul>
+    </section>
+  </div>
+</main>
+
+<!-- VIDEO -->
+<section id="video" class="section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">IDX VIDEO DESK</p>
+      <h2>Video Pasar, Langsung dari Bursa</h2>
+      <p class="section-sub">Umpan live YouTube resmi <b>Indonesia Stock Exchange (@idx_bei)</b> &amp; <b>IDX Channel</b> — judul dan thumbnail terbaru, bukan daftar statis.</p>
+    </div>
+    <span class="fresh" id="videoFresh">—</span>
+  </div>
+  <div id="videoGrid" class="video-grid"><p class="muted">Memuat video…</p></div>
+  <p class="panel-foot">Video di-embed dari YouTube (youtube-nocookie). Klik kartu untuk menonton di sini.</p>
+</section>
+
+<!-- LEARN -->
+<section id="learn" class="section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">LEARNING DESK</p>
+      <h2>Belajar Pasar Modal, Tanpa Jargon Berlebihan</h2>
+      <p class="section-sub">Enam modul singkat + glossary yang bisa dicari + kuis. Setiap modul ditutup langkah praktik memakai terminal di atas.</p>
+    </div>
+  </div>
+
+  <div class="modules" id="modules">
+    <details open>
+      <summary><span class="mod-num">01</span> Membaca IHSG &amp; Indeks <span class="mod-level">Pemula</span></summary>
+      <div class="mod-body">
+        <p><b>IHSG</b> (Indeks Harga Saham Gabungan) adalah rata-rata tertimbang seluruh saham di Bursa Efek Indonesia. Naik-turunnya IHSG mencerminkan arah umum pasar, bukan nasib satu saham.</p>
+        <ul>
+          <li>Di atas: tape berjalan menampilkan IHSG beserta NASDAQ, S&amp;P 500, Nikkei, Hang Seng, USD/IDR, emas, minyak, dan BTC.</li>
+          <li>IHSG hijau belum tentu semua saham naik — cek <b>Movers</b> dan breadth di watchlist.</li>
+          <li>Indeks lain yang sering disebut: <b>LQ45</b> (45 saham paling likuid), IDX30, dan indeks sektoral (IDX Finance, Energy, dsb.).</li>
+        </ul>
+        <button class="btn-small" data-goto-chart="^JKSE">Lihat chart IHSG di terminal ↑</button>
+      </div>
+    </details>
+    <details>
+      <summary><span class="mod-num">02</span> Lot, Tick Size &amp; Jam Bursa <span class="mod-level">Pemula</span></summary>
+      <div class="mod-body">
+        <p>Sesuai aturan IDX: 1 <b>lot = 100 lembar</b> saham. Harga bergerak mengikuti <b>tick size</b> berdasarkan level harga (mis. saham Rp500–Rp2.000 tick-nya Rp5, di atas Rp5.000 tick-nya Rp10).</p>
+        <ul>
+          <li>Sesi I: 09.00–11.30 WIB · Sesi II: 13.30–16.00 WIB (Senin–Jumat, kecuali hari libur bursa).</li>
+          <li>Ada batas <b>ARA/ARB</b> (auto reject atas/bawah) yang membatasi kenaikan/penurunan harian — saham tidak bisa melonjak tanpa batas dalam satu hari.</li>
+          <li>Modal awal kecil? Hitung: harga × 100 lembar per lot. Saham Rp570-an ≈ Rp57 ribu per lot sebelum fee broker.</li>
+        </ul>
+        <button class="btn-small" data-goto-chart="BBCA.JK">Cek harga BBCA di terminal ↑</button>
+      </div>
+    </details>
+    <details>
+      <summary><span class="mod-num">03</span> Fundamental: PER, PBV, ROE <span class="mod-level">Dasar</span></summary>
+      <div class="mod-body">
+        <p>Tiga rasio yang paling sering dipakai untuk menilai wajar tidaknya harga:</p>
+        <ul>
+          <li><b>PER</b> = Harga ÷ EPS. Harga Rp5.700 dengan EPS Rp800 → PER ≈ 7,1×. Makin rendah belum tentu murah — bisa karena labanya sedang turun.</li>
+          <li><b>PBV</b> = Harga ÷ nilai buku per lembar. Bank umum sering diperdagangkan di sekitar 1–2× PBV.</li>
+          <li><b>ROE</b> = Laba bersih ÷ ekuitas. ROE konsisten &gt;15% menunjukkan perusahaan menghasilkan uang dari modal pemegang saham dengan efisien.</li>
+        </ul>
+        <p>Selalu bandingkan dengan emiten sejenis (bank vs bank), bukan lintas sektor.</p>
+        <button class="btn-small" data-goto-chart="BMRI.JK">Buka chart BMRI ↑</button>
+      </div>
+    </details>
+    <details>
+      <summary><span class="mod-num">04</span> Teknikal Dasar: Tren &amp; Candlestick <span class="mod-level">Dasar</span></summary>
+      <div class="mod-body">
+        <ul>
+          <li><b>Candlestick</b>: badan &amp; sumbu. Hijau = close di atas open, merah sebaliknya. Sumbu panjang menunjukkan penolakan harga di level itu.</li>
+          <li><b>Support</b> = level yang berulang kali menahan penurunan. <b>Resistance</b> = level yang menahan kenaikan. Keduanya bukan garis sakti — validasinya dari beberapa sentuhan.</li>
+          <li><b>Moving Average (MA20/MA50)</b>: rata-rata 20/50 hari. Harga di atas MA50 yang miring naik umumnya dibaca tren naik.</li>
+          <li>Di terminal ini ubah rentang 1D→5Y untuk melihat struktur yang berbeda.</li>
+        </ul>
+        <button class="btn-small" data-goto-chart="AMMN.JK">Lihat AMMN (1M/3M/1Y) ↑</button>
+      </div>
+    </details>
+    <details>
+      <summary><span class="mod-num">05</span> Dividen &amp; Corporate Action <span class="mod-level">Menengah</span></summary>
+      <div class="mod-body">
+        <ul>
+          <li><b>Dividend yield</b> = Dividen per lembar ÷ Harga.Yield 4% artinya Rp100 dividen untuk setiap Rp2.500 harga — tapi harga saham biasanya turun sebesar dividen pada ex-date.</li>
+          <li><b>Cum date / ex date</b>: beli sebelum cum date agar berhak atas dividen yang diumumkan.</li>
+          <li>Corporate action lain: stock split, rights issue, buyback, RUPS. Semua diumumkan resmi lewat keterbukaan informasi BEI — cek berita di panel kanan terminal.</li>
+        </ul>
+        <button class="btn-small" data-goto-chart="TLKM.JK">Cek TLKM (saham dividen klasik) ↑</button>
+      </div>
+    </details>
+    <details>
+      <summary><span class="mod-num">06</span> Risiko: Posisi &amp; Diversifikasi <span class="mod-level">Menengah</span></summary>
+      <div class="mod-body">
+        <ul>
+          <li>Aturan praktis yang dipakai banyak investor: risiko per posisi ±1–2% dari total modal. Jika batas rugi (stop-loss) terjaga, kerugian satu saham tidak menghabiskan portofolio.</li>
+          <li>Diversifikasi lintas sektor (bank, energi, konsumer, teknologi) mengurangi dampak satu sektor jatuh — IHSG sering ditopang segelintir saham jumbo, jadi jangan hanya ikut indeks.</li>
+          <li>Uang yang dipakai &gt;3–5 tahun lebih cocok untuk saham; uang dingin jangka pendek lebih cocok di instrumen likuid.</li>
+        </ul>
+        <button class="btn-small" data-goto-chart="GOTO.JK">Bandingkan profil risikonya dengan GOTO ↑</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="learn-grid">
+    <div class="panel">
+      <div class="panel-head"><h2>GLOSSARY</h2></div>
+      <input id="glossarySearch" type="search" placeholder="Cari istilah… (lot, ARA, yield)" aria-label="Cari glossary">
+      <ul id="glossaryList" class="glossary"></ul>
+    </div>
+    <div class="panel" id="quizBox">
+      <div class="panel-head"><h2>KUIS CEPAT</h2><span class="fresh" id="quizScore"></span></div>
+      <div id="quizBody"><p class="muted">Memuat…</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div><b>IDX/DESK TERMINAL</b> — data harga dari Yahoo Finance, berita dari CNBC Indonesia, video dari kanal resmi IDX &amp; IDX Channel. Harga bersifat delayed sesuai sumber dan dapat berubah tanpa pemberitahuan.</div>
+  <div class="muted">Konten edukasi bersifat umum dan <b>bukan rekomendasi investasi</b>. Selalu lakukan riset sendiri dan verifikasi ke keterbukaan informasi BEI / emiten.</div>
+</footer>
+
+<!-- Video modal -->
+<div id="videoModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Pemutar video">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <div class="modal-head"><span id="modalTitle"></span><button id="modalClose" aria-label="Tutup">✕</button></div>
+    <div class="modal-frame"><iframe id="videoFrame" title="Video IDX" frameborder="0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+<script>document.getElementById('logoutBtn')?.addEventListener('click',()=>{try{localStorage.removeItem('idxdesk_session_v1')}catch(e){} location.href='/'});</script>
+</body>
+</html>

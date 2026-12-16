@@ -1,0 +1,11 @@
+{
+  "name": "idx-terminal-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bloomberg-style IDX market terminal: live quotes (Yahoo Finance), CNBC news, IDX YouTube videos, and a learning section. No API keys, no AI features.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
