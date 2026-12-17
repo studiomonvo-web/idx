@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Outlier Insight</title>
+<meta name="description" content="Dashboard Outlier Insight: Academy, Analysis, Outlook, Ratings, Trade, dan Tools untuk investor saham Indonesia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/dashboard.css">
+<script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+<a class="skip" href="#utama">Langsung ke konten</a>
+
+<aside class="side" aria-label="Menu utama Outlier Insight">
+  <div class="logo" aria-label="Outlier Insight">
+    <svg viewBox="0 0 190 86" role="img" aria-hidden="true">
+      <ellipse cx="52" cy="38" rx="50" ry="17" fill="none" stroke="#e5e7eb" stroke-width="5" transform="rotate(-18 52 38)"/>
+      <circle cx="20" cy="50" r="3" fill="#e5e7eb"/><circle cx="30" cy="56" r="2.4" fill="#e5e7eb"/><circle cx="42" cy="61" r="2" fill="#e5e7eb"/>
+      <circle cx="96" cy="20" r="7" fill="#dc2626"/>
+      <text x="84" y="48" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="33" font-weight="800" fill="#ffffff">Outlier</text>
+      <text x="87" y="68" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="6" fill="#ffffff">INSIGHT</text>
+    </svg>
+  </div>
+
+  <p class="menu-label">MENU</p>
+  <nav class="menu" id="menu">
+    <a href="#/dashboard" data-route="dashboard" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+    <a href="#/trade" data-route="trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v3M17 3v4M7 13v3M17 12v5"/><rect x="4.5" y="7" width="5" height="6" rx="1"/><rect x="14.5" y="7" width="5" height="5" rx="1"/><rect x="4.5" y="16" width="5" height="5" rx="1"/></svg>Trade</a>
+    <a href="#/academy" data-route="academy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>Academy</a>
+    <a href="#/analysis" data-route="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analysis</a>
+    <a href="#/outlook" data-route="outlook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Outlook</a>
+    <a href="#/ratings" data-route="ratings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7L12 3Z"/></svg>Ratings</a>
+    <a href="#/tools" data-route="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.5-.5-.5-2.5 3-3Z"/></svg>Tools</a>
+    <a href="#/webinars" data-route="webinars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>Webinars</a>
+    <a href="#/free-education" data-route="free-education"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2Z"/><path d="M12 6v14"/></svg>Free Education</a>
+  </nav>
+
+  <button type="button" class="usercard" id="profileBtn" aria-haspopup="dialog" title="Ubah profil">
+    <span class="avatar" id="avatar">O</span>
+    <span class="who"><b id="whoName">Pengguna Outlier</b><small id="whoEmail">pengguna@outlierinsight.id</small></span>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg>
+  </button>
+</aside>
+
+<main class="main" id="utama" tabindex="-1">
+
+  <!-- ======================= DASHBOARD ======================= -->
+  <section data-view="dashboard">
+    <div class="progress-card">
+      <p class="progress-title">Selamat datang kembali, <b id="greetName">Pengguna</b>. Berikut ringkasan perjalanan Anda di Outlier Insight.</p>
+      <div class="progress-track" role="progressbar" aria-label="Progress kunjungan menu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div>
+      <p class="progress-note" id="progressNote">Buka menu di sidebar untuk menjelajahi semua fitur.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card theme-academy">
+        <div class="card-top">
+          <div><h2>Academy</h2><p>Pelajari dasar-dasar ekonomi dan investasi saham secara bertahap — dari nol sampai kamu benar-benar paham cara pasar bekerja.</p></div>
+          <div class="tile" aria-hidden="true"><svg viewBox="0 0 100 100">
+            <rect x="22" y="30" width="52" height="14" rx="3" fill="#f8fafc" stroke="#94a3b8"/>
+            <rect x="27" y="43" width="46" height="14" rx="3" fill="#dbeafe" stroke="#60a5fa"/>
+            <rect x="32" y="56" width="40" height="13" rx="3" fill="#bfdbfe" stroke="#3b82f6"/>
+            <path d="M50 12 18 27l32 15 32-15L50 12Z" fill="#1e3a8a"/>
+            <path d="M32 34v10c0 5 8 9 18 9s18-4 18-9V34" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+            <path d="M82 27v16" stroke="#1e3a8a" stroke-width="4"/><circle cx="82" cy="47" r="4" fill="#f59e0b"/>
+          </svg></div>
+        </div>
+        <a class="card-btn" href="#/academy">Jelajahi Academy <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card theme-analysis">
+        <div class="card-top">
+          <div><h2>Analysis</h2><p>Bedah mendalam saham pilihan dan analisis fundamental serta teknikalnya, diperbarui berkala dari data pasar.</p></div>
+          <div class="tile" aria-hidden="true"><svg viewBox="0 0 100 100">
+            <rect x="16" y="58" width="12" height="24" rx="2" fill="#22c55e"/><rect x="33" y="48" width="12" height="34" rx="2" fill="#22c55e"/>
+            <rect x="50" y="38" width="12" height="44" rx="2" fill="#16a34a"/><rect x="67" y="28" width="12" height="54" rx="2" fill="#16a34a"/>
+            <path d="M14 46C30 38 44 34 58 26c9-5 16-9 24-14" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+            <path d="M68 11h15v15" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+          </svg></div>
+        </div>
+        <a class="card-btn" href="#/analysis">Buka Katalog Analysis <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card theme-outlook">
+        <div class="card-top">
+          <div><h2>Outlook</h2><p>Update makroekonomi mingguan dan sentimen pasar Indonesia, plus pergerakan IHSG dan saham teramai minggu ini.</p></div>
+          <div class="tile" aria-hidden="true"><svg viewBox="0 0 100 100">
+            <circle cx="46" cy="54" r="30" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+            <path d="M30 38h34M22 58h48M34 28c8 8 8 44 0 52M58 28c-8 8-8 44 0 52" fill="none" stroke="#d97706" stroke-width="3"/>
+            <path d="M34 34 62 14" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><path d="M50 12h14v14" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+          </svg></div>
+        </div>
+        <a class="card-btn" href="#/outlook">Lihat Outlook Terbaru <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card theme-ratings">
+        <div class="card-top">
+          <div><h2>Ratings</h2><p>Rating saham pilihan dan asesmen valuasi berbasis data fundamental — murah, wajar, atau mahal, dengan alasannya.</p></div>
+          <div class="tile" aria-hidden="true"><svg viewBox="0 0 100 100">
+            <rect x="26" y="16" width="48" height="66" rx="6" fill="#fff1f2" stroke="#f43f5e" stroke-width="3"/>
+            <rect x="40" y="10" width="20" height="12" rx="4" fill="#fb7185"/>
+            <path d="M36 36l4 5 8-9" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+            <path d="M56 34h12M56 42h12" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+            <path d="m38 62 2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.6-3.4 5-.6L38 62Z" fill="#f43f5e"/>
+            <path d="m52 62 2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.6-3.4 5-.6L52 62Z" fill="#f43f5e"/>
+            <circle cx="72" cy="76" r="13" fill="#e11d48"/><path d="m66 76 4 4 8-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          </svg></div>
+        </div>
+        <a class="card-btn" href="#/ratings">Lihat Ratings <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card theme-trade">
+        <div class="card-top">
+          <div><h2>Trade</h2><p>Akses komunitas dan manfaat Outlier Trade untuk investor Indonesia: diskusi rutin, outlook, dan prioritas webinar.</p></div>
+          <div class="tile" aria-hidden="true"><svg viewBox="0 0 100 100">
+            <path d="M14 66c10 4 18-2 28-10 9-7 16-14 26-20" fill="none" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+            <path d="M58 34h13v13" fill="none" stroke="#eab308" stroke-width="5" stroke-linecap="round"/>
+            <g fill="#fde047" stroke="#ca8a04" stroke-width="2.5">
+              <rect x="22" y="52" width="9" height="20" rx="2"/><rect x="40" y="44" width="9" height="26" rx="2"/><rect x="58" y="36" width="9" height="30" rx="2"/><rect x="74" y="28" width="9" height="34" rx="2"/>
+            </g>
+            <g stroke="#ca8a04" stroke-width="3"><path d="M26 46v32M44 37v40M62 29v44M78 21v48"/></g>
+          </svg></div>
+        </div>
+        <a class="card-btn" href="#/trade">Jelajahi Trade <span aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="card theme-tools">
+        <div class="card-top">
+          <div><h2>Tools</h2><p>Indikator dan alat bantu analisis untuk timing pasar — screener, bandar tracker, broker summary, dan lainnya.</p></div>
+          <div class="tile" aria-hidden="true"><svg viewBox="0 0 100 100">
+            <rect x="16" y="20" width="62" height="52" rx="6" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/>
+            <path d="M16 32h62" stroke="#8b5cf6" stroke-width="3"/><circle cx="24" cy="26" r="2.6" fill="#8b5cf6"/><circle cx="32" cy="26" r="2.6" fill="#8b5cf6"/>
+            <path d="M26 62c8-2 12-14 20-16 7-2 10 4 16 2" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="74" cy="72" r="13" fill="#8b5cf6"/><circle cx="74" cy="72" r="5.5" fill="#ede9fe"/>
+            <path d="M74 54v6M74 84v6M56 72h6M86 72h6M61 59l4 4M83 81l4 4M87 59l-4 4M65 81l-4 4" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+          </svg></div>
+        </div>
+        <a class="card-btn" href="#/tools">Buka Tools <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+
+    <div class="band" id="marketBand">
+      <h3>Snapshot Pasar</h3>
+      <p class="muted" id="marketBandText">Memuat snapshot menit terakhir dari idx…</p>
+    </div>
+
+    <div class="bands2">
+      <form class="band" id="subscribeForm">
+        <h3>Email Mingguan Outlier Insight</h3>
+        <p class="muted">Outlook mingguan, rating saham pilihan, dan info webinar. Konfirmasi lewat email (Resend) sebelum aktif.</p>
+        <label>Nama <input name="name" type="text" autocomplete="name" placeholder="Nama kamu"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email" placeholder="nama@email.com"></label>
+        <button type="submit" class="primary">Langganan via Email</button>
+        <p class="result" id="subscribeResult" role="status"></p>
+      </form>
+      <div class="band">
+        <h3>Telegram Outlier Insight</h3>
+        <p class="muted">Buka bot, kirim <code>/start</code>, lalu <code>/subscribe email-kamu</code> untuk menghubungkan chat ini ke langganan emailmu. Notifikasi admin (subscriber &amp; webinar baru) juga masuk lewat bot yang sama.</p>
+        <p><a class="primary btnlike" id="telegramLink" href="https://t.me/" target="_blank" rel="noopener">Buka Telegram Bot</a></p>
+        <p class="muted small" id="telegramStatus">Memeriksa status bot…</p>
+      </div>
+    </div>
+
+    <details class="band admin" id="adminPanel">
+      <summary>Email Marketing — Panel Admin (Resend + Telegram)</summary>
+      <p class="muted">Panel ini menjalankan email marketing sungguhan: test kirim, statistik subscriber, dan campaign ke semua subscriber <b>terkonfirmasi</b>. Semua pengiriman tercatat per penerima di D1.</p>
+      <label>Admin token <input type="password" id="adminToken" autocomplete="off" placeholder="ADMIN_TOKEN worker"></label>
+      <div class="rowbtns">
+        <button type="button" id="adminHealth">Cek Resend + Telegram</button>
+        <button type="button" id="adminStats">Statistik</button>
+        <button type="button" id="adminTestEmail">Kirim test email</button>
+        <button type="button" id="adminTestTelegram">Kirim test Telegram</button>
+      </div>
+      <label>Subjek campaign <input type="text" id="campSubject" placeholder="Outlook Mingguan: IHSG &amp; saham pilihan"></label>
+      <label>Isi campaign (HTML atau teks polos) <textarea id="campBody" rows="6" placeholder="Tulis isi email…"></textarea></label>
+      <div class="rowbtns">
+        <button type="button" id="campDraft">Simpan sebagai draft</button>
+        <button type="button" id="campSend">Kirim campaign terakhir</button>
+        <span class="muted small" id="campIdText">Belum ada draft dibuat di sesi ini.</span>
+      </div>
+      <pre class="adminout" id="adminOut">Hasil admin akan muncul di sini.</pre>
+    </details>
+  </section>
+
+  <!-- ======================= TRADE ======================= -->
+  <section data-view="trade" hidden>
+    <h1 class="view-title">Trade</h1>
+    <p class="view-sub">Akses komunitas dan manfaat Outlier Trade untuk investor Indonesia: diskusi rutin lewat Telegram, outlook mingguan lewat email, dan prioritas tempat di webinar.</p>
+    <div class="cols2">
+      <div class="panel">
+        <h3>Manfaat komunitas</h3>
+        <ul class="check">
+          <li>Diskusi saham pilihan, valuasi, dan timing pasar di Telegram</li>
+          <li>Outlook mingguan via email &amp; bot (IHSG, breadth, saham teramai)</li>
+          <li>Ratings berbasis data fundamental untuk watchlist populer</li>
+          <li>Prioritas pendaftaran webinar Outlier Insight</li>
+          <li>Akses Tools: screener, bandar tracker, broker summary</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Mulai dalam 2 langkah</h3>
+        <ol class="steps">
+          <li>Buka bot Telegram Outlier Insight dan kirim <code>/start</code>.</li>
+          <li>Kirim <code>/subscribe email-kamu</code> untuk menghubungkan chat ke email mingguan, lalu konfirmasi email via Resend.</li>
+        </ol>
+        <p><a class="primary btnlike" id="telegramLinkTrade" href="https://t.me/" target="_blank" rel="noopener">Buka Telegram Bot</a></p>
+        <p class="muted small">Tidak pakai Telegram? Langganan email saja dari Dashboard — isinya sama.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Topik diskusi rutin</h3>
+      <p class="muted">Agenda berputar tiap pekan: bedah laporan keuangan emiten, valuasi PER/PBV &amp; dividen, membaca broker summary dan aliran bandar, makro mingguan, serta sesi tanya-jawab portofolio. Jadwal sesi berikutnya selalu diumumkan lewat bot Telegram dan email.</p>
+    </div>
+  </section>
+
+  <!-- ======================= ACADEMY ======================= -->
+  <section data-view="academy" hidden>
+    <h1 class="view-title">Academy</h1>
+    <p class="view-sub">Pelajari dasar-dasar ekonomi dan investasi saham secara bertahap. Enam modul, dari nol sampai bisa membaca laporan keuangan dan menilai harga saham sendiri.</p>
+    <div class="lessons">
+      <details><summary>Modul 1 — Dasar Ekonomi &amp; Pasar Modal</summary><p>Apa itu saham, IHSG sebagai indeks gabungan, bagaimana bursa (BEI) mempertemukan pembeli dan penjual, dan siapa saja pelakunya: investor ritel, institusi, dan asing. Kamu akan paham kenapa harga bergerak oleh ekspektasi laba, bukan sekadar rumor.</p></details>
+      <details><summary>Modul 2 — Membaca Laporan Keuangan</summary><p>Tiga laporan utama: laba rugi (pendapatan, laba bersih, EPS), neraca (kas, utang, ekuitas), dan arus kas (operasi, investasi, pendanaan). Latihan membaca angka BBCA, TLKM, dan ASII dari menu Analysis.</p></details>
+      <details><summary>Modul 3 — Valuasi: PER, PBV, Dividen</summary><p>Price-to-earnings, price-to-book, dividend yield, dan PEG. Kapan saham terlihat murah, kapan mahal, dan jebakan umum: PER rendah karena laba sedang jatuh. Semua rating di menu Ratings memakai kerangka ini.</p></details>
+      <details><summary>Modul 4 — Analisis Teknikal &amp; Timing</summary><p>Tren dan moving average (SMA 50/200), RSI, MACD, Bollinger Band, dan volume. Teknikal dipakai untuk timing masuk-keluar, bukan untuk menebak nilai perusahaan — sinyal di Tools selalu dilabeli heuristik.</p></details>
+      <details><summary>Modul 5 — Kepemilikan, Broker &amp; Bandar</summary><p>Register KSEI pemegang di atas 1%, broker summary (siapa beli/jual terbesar), dan pola akumulasi-distribusi bandar. Alat-alatnya tersedia di menu Tools.</p></details>
+      <details><summary>Modul 6 — Manajemen Risiko</summary><p>Diversifikasi per sektor, ukuran posisi, horizon investasi, dan jurnal keputusan. Aturan sederhana: tidak pernah satu saham menentukan nasib portofolio.</p></details>
+    </div>
+    <p><a class="primary btnlike" href="#/free-education">Baca juga Free Education →</a></p>
+  </section>
+
+  <!-- ======================= ANALYSIS ======================= -->
+  <section data-view="analysis" hidden>
+    <h1 class="view-title">Analysis</h1>
+    <p class="view-sub">Katalog bedah saham: ketik kode emiten, dapatkan harga, verdict fundamental, sinyal teknikal, return vs IHSG, dan berita terbaru — dari API idx yang sama dengan CLI dan terminal.</p>
+    <form class="searchrow" id="analysisForm">
+      <label class="sr" for="analysisSymbol">Kode saham</label>
+      <input id="analysisSymbol" type="text" value="BBCA" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button type="submit" class="primary">Bedah Saham</button>
+    </form>
+    <p class="result" id="analysisStatus" role="status"></p>
+    <div id="analysisResult"><p class="muted">Memuat…</p></div>
+  </section>
+
+  <!-- ======================= OUTLOOK ======================= -->
+  <section data-view="outlook" hidden>
+    <h1 class="view-title">Outlook</h1>
+    <p class="view-sub">Update makroekonomi mingguan dan sentimen pasar: posisi IHSG, breadth saham, yang naik-turun, yang teramai, dan berita pasar terbaru.</p>
+    <div id="outlookResult"><p class="muted">Memuat outlook…</p></div>
+    <div class="panel">
+      <h3>Cara membaca outlook ini</h3>
+      <p class="muted">Outlook ini merangkum data pasar tertunda dari sumber publik (Yahoo Finance lewat snapshot idx): level IHSG, jumlah saham naik/turun/tetap, dan daftar pergerakan. Outlook bukan rekomendasi; gunakan sebagai konteks sebelum membaca Analysis dan Ratings per saham. Versi mingguan lengkap dikirim via email &amp; Telegram ke subscriber.</p>
+    </div>
+  </section>
+
+  <!-- ======================= RATINGS ======================= -->
+  <section data-view="ratings" hidden>
+    <h1 class="view-title">Ratings</h1>
+    <p class="view-sub">Rating saham pilihan dan asesmen valuasi berbasis data fundamental. Skor adalah heuristik idx (label, skor, dan alasannya ditampilkan apa adanya) — bukan saran investasi.</p>
+    <div id="ratingsResult"><p class="muted">Memuat ratings…</p></div>
+  </section>
+
+  <!-- ======================= TOOLS ======================= -->
+  <section data-view="tools" hidden>
+    <h1 class="view-title">Tools</h1>
+    <p class="view-sub">Indikator dan alat bantu analisis untuk timing pasar. Setiap alat membuka terminal web idx dengan perintah yang sudah terisi.</p>
+    <div class="toolgrid">
+      <a class="tool" href="/terminal?cmd=quote%20BBCA"><h3>Quote &amp; Grafik</h3><p>Harga tertunda dan grafik satu saham.</p><code>quote BBCA</code></a>
+      <a class="tool" href="/terminal?cmd=brief%20BBCA"><h3>Brief Saham</h3><p>Satu halaman: harga, valuasi, sinyal, dividen, pemegang, berita.</p><code>brief BBCA</code></a>
+      <a class="tool" href="/terminal?cmd=fundamental%20BBCA"><h3>Fundamental &amp; Verdict</h3><p>Rasio dengan penilaian murah/wajar/mahal dan alasannya.</p><code>fundamental BBCA</code></a>
+      <a class="tool" href="/terminal?cmd=technical%20BBCA"><h3>Teknikal</h3><p>RSI, MACD, moving average, level harga, sinyal.</p><code>technical BBCA</code></a>
+      <a class="tool" href="/terminal?cmd=screen%20pe%3C10%2Cdiv%3E5%2Cmcap%3E5T%20--sort%20div"><h3>Screener Saham</h3><p>Saring ~950 saham: PER &lt; 10, dividen &gt; 5%, kapitalisasi besar.</p><code>screen pe&lt;10,div&gt;5,mcap&gt;5T</code></a>
+      <a class="tool" href="/terminal?cmd=bandar%20screen%20--preset%20big-accumulation"><h3>Bandar Screen</h3><p>Saham teramai yang diakumulasi broker teratas.</p><code>bandar screen --preset big-accumulation</code></a>
+      <a class="tool" href="/terminal?cmd=broker%20BBCA"><h3>Broker Summary</h3><p>10 pembeli dan penjual teratas satu saham.</p><code>broker BBCA</code></a>
+      <a class="tool" href="/terminal?cmd=ownership%20ticker%20BBCA"><h3>Pemegang &gt; 1%</h3><p>Register KSEI: siapa memegang lebih dari 1% saham.</p><code>ownership ticker BBCA</code></a>
+      <a class="tool" href="/terminal?cmd=market%20foreign"><h3>Aliran Asing Pasar</h3><p>Beli/jual bersih asing terbesar (versi web: IPOT).</p><code>market foreign</code></a>
+      <a class="tool" href="/terminal?cmd=dividends%20TLKM"><h3>Dividen</h3><p>Riwayat, total per tahun, yield 12 bulan, streak.</p><code>dividends TLKM</code></a>
+      <a class="tool" href="/terminal?cmd=news%20BBCA"><h3>Berita &amp; Sentimen</h3><p>Judul Kontan/CNBC dan skor sentimen kamus kata.</p><code>news BBCA</code></a>
+      <a class="tool" href="/terminal?cmd=market"><h3>Market Overview</h3><p>IHSG, breadth, naik-turun-teramai menit terakhir.</p><code>market</code></a>
+    </div>
+  </section>
+
+  <!-- ======================= WEBINARS ======================= -->
+  <section data-view="webinars" hidden>
+    <h1 class="view-title">Webinars</h1>
+    <p class="view-sub">Sesi online Outlier Insight. Daftar sekali — jadwal final, tautan ruang, dan materi dikirim via email (Resend) dan diumumkan di Telegram.</p>
+    <div class="cols3">
+      <form class="panel webinar-form">
+        <h3>Membaca Laporan Keuangan untuk Pemula</h3>
+        <p class="muted">Bedah laba rugi, neraca, dan arus kas dari emiten nyata. Cocok untuk yang baru mulai.</p>
+        <input type="hidden" name="topic" value="Membaca Laporan Keuangan untuk Pemula">
+        <label>Nama <input name="name" type="text" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <button type="submit" class="primary">Daftar Webinar</button>
+        <p class="result" role="status"></p>
+      </form>
+      <form class="panel webinar-form">
+        <h3>Valuasi Saham: PER, PBV, dan Dividen</h3>
+        <p class="muted">Kerangka yang dipakai menu Ratings, dijelaskan pelan-pelan dengan contoh angka.</p>
+        <input type="hidden" name="topic" value="Valuasi Saham: PER, PBV, dan Dividen">
+        <label>Nama <input name="name" type="text" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <button type="submit" class="primary">Daftar Webinar</button>
+        <p class="result" role="status"></p>
+      </form>
+      <form class="panel webinar-form">
+        <h3>Timing Pasar dengan Indikator Teknikal</h3>
+        <p class="muted">Tren, RSI, MACD, dan volume — kapan teknikal membantu dan kapan ia menipu.</p>
+        <input type="hidden" name="topic" value="Timing Pasar dengan Indikator Teknikal">
+        <label>Nama <input name="name" type="text" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <button type="submit" class="primary">Daftar Webinar</button>
+        <p class="result" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ======================= FREE EDUCATION ======================= -->
+  <section data-view="free-education" hidden>
+    <h1 class="view-title">Free Education</h1>
+    <p class="view-sub">Edukasi gratis yang bisa langsung dibaca: konsep inti pasar saham Indonesia, tanpa perlu akun.</p>
+    <div class="lessons">
+      <details><summary>IHSG itu apa, dan kenapa bukan segalanya?</summary><p>Indeks Harga Saham Gabungan merangkum pergerakan seluruh saham tercatat di BEI, dibobotkan kapitalisasi pasar. IHSG naik belum tentu mayoritas saham naik — cek juga breadth (jumlah saham naik vs turun) di menu Outlook sebelum menyimpulkan.</p></details>
+      <details><summary>PER &amp; PBV dalam 2 menit</summary><p>PER = harga ÷ laba per saham: kamu membayar berapa rupiah untuk Rp1 laba tahunan. PBV = harga ÷ nilai buku per saham: berapa kali lipat dari ekuitas tercatat. Bandingkan dengan saham sejenis dan sejarahnya sendiri, bukan angka absolut.</p></details>
+      <details><summary>Dividen: yield bukan segalanya</summary><p>Dividend yield = dividen per saham ÷ harga. Yield tinggi bisa datang dari harga yang jatuh. Cek konsistensi pembayaran (streak), payout ratio, dan apakah laba menutup dividen sebelum tergoda angka yield.</p></details>
+      <details><summary>Diversifikasi yang benar</summary><p>Pegang saham dari beberapa sektor agar satu guncangan industri tidak menghapus portofolio. Diversifikasi diukur dari korelasi pendapatan emiten, bukan sekadar banyak jumlah saham.</p></details>
+      <details><summary>Cara membaca broker summary</summary><p>Broker summary menunjukkan broker pembeli dan penjual terbesar satu saham pada satu sesi. Akumulasi terlihat saat broker-broker besar dominan di sisi beli berulang hari — alatnya ada di menu Tools (<code>broker BBCA</code>, <code>bandar screen</code>).</p></details>
+      <details><summary>Risiko, horizon, dan jurnal</summary><p>Setiap keputusan tulis alasannya, harga masuk, dan kondisi keluar. Tanpa jurnal, kamu tidak bisa membedakan keberuntungan dari keterampilan — dan kesalahan yang sama akan terulang.</p></details>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Outlier Insight memakai data idx (sumber publik, tertunda) — alat riset dan edukasi, bukan saran investasi. Verdict, sinyal, dan rating adalah heuristik yang alasannya ditampilkan; keputusan tetap di tanganmu.</p>
+    <p><a href="/">Pasar idx</a> · <a href="/terminal">Terminal</a> · <a href="/docs/">Panduan</a></p>
+  </footer>
+</main>
+
+<dialog id="profileDialog" class="dialog">
+  <form id="profileForm" method="dialog">
+    <h3>Profil kamu</h3>
+    <p class="muted small">Tersimpan hanya di browser ini. Dipakai untuk sapaan dan mengisi formulir langganan.</p>
+    <label>Nama <input name="name" type="text" autocomplete="name" maxlength="80"></label>
+    <label>Email <input name="email" type="email" autocomplete="email" maxlength="254"></label>
+    <div class="rowbtns">
+      <button type="submit" class="primary">Simpan</button>
+      <button type="button" id="profileCancel">Batal</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

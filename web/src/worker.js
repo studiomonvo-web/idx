@@ -14,6 +14,7 @@
 //   accidental workers.dev or preview route exposes nothing.
 
 import { route, ApiError, refreshSnapshot } from "./api.js";
+import { routeOutlier } from "./outlier.js";
 import { ownershipSync } from "./ownership-sync.js";
 import { bandarScanStep } from "./bandar-scan.js";
 import { runCron } from "./cron.js";
@@ -59,6 +60,12 @@ export default {
       return new Response("ok", { headers: { "content-type": "text/plain", ...SECURITY_HEADERS } });
     }
     if (url.pathname.startsWith("/api/")) {
+      // Outlier Insight (dashboard): Resend email marketing + Telegram bot.
+      // The only POST surface; everything else under /api stays GET-only.
+      if (url.pathname.startsWith("/api/outlier/")) {
+        try { return json(await routeOutlier(env, request, url), 200, { "cache-control": "no-store" }); }
+        catch (e) { return errorResponse(e); }
+      }
       if (request.method !== "GET") return json({ error: { code: "usage", message: "GET only" }, exit_code: 2 }, 405);
       // Maintainer-only: force a snapshot refresh (needs the shared token).
       if (url.pathname === "/api/refresh") {

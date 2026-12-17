@@ -158,6 +158,20 @@ Cloudflare Worker behind **https://ihsg.midoriresearch.com**.
   as `stale` with a warning giving its time.
 - Secrets: `ADMIN_TOKEN` (`wrangler secret put`) lets a maintainer force a
   refresh with `/api/refresh?token=…`.
+- Outlier Insight dashboard (`public/dashboard.html|css|js`, at `/dashboard`):
+  the black 9-menu shell (Dashboard, Trade, Academy, Analysis, Outlook,
+  Ratings, Tools, Webinars, Free Education) over the same `/api/*` data.
+  Email marketing is real: `src/resend.js` sends confirmation/campaign mail
+  through Resend and `src/outlier.js` runs the D1-backed subscriber/campaign
+  API under `/api/outlier/*` (the only POST surface; subscribe → confirm →
+  send-to-confirmed, per-recipient send log, unsubscribe tokens). The
+  Telegram bot (`src/telegram.js`, `/api/outlier/telegram/webhook`:
+  `/start`, `/subscribe <email>`, `/stop`, `/id`) links chats to subscribers
+  and notifies `TELEGRAM_ADMIN_CHAT_ID`. Admin endpoints (`/admin/health`,
+  `/admin/stats`, `/admin/subscribers`, `/admin/campaigns(/:id/send)`,
+  `/admin/resend/test`, `/admin/telegram/test|set-webhook`) require
+  `ADMIN_TOKEN` (`x-admin-token` header); setup, secrets and the
+  not-configured behaviour are in `OUTLIER.md`.
 - Ownership on the web: `src/ownership-sync.js` loads the KSEI register from
   the repository's `ownership-data` release (published by
   `.github/workflows/ownership.yml`) on the minute cron: index checked every
