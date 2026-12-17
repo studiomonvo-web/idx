@@ -133,7 +133,7 @@ test("email + telegram + resend payload helpers", () => {
   assert.equal(webhookSecretOk(r, { TELEGRAM_WEBHOOK_SECRET: "whsec" }), true);
   assert.equal(webhookSecretOk(r, { TELEGRAM_WEBHOOK_SECRET: "lain" }), false);
   const wrapped = campaignHtml("<p>halo</p>", { unsubUrl: "https://x/unsub?token=t1" });
-  assert.match(wrapped, /OUTLIER INSIGHT/); assert.match(wrapped, /token=t1/);
+  assert.match(wrapped, />IDX</); assert.match(wrapped, /token=t1/);
 });
 
 test("sendEmail: skipped without key (never faked), real payload with key", async () => {
@@ -281,9 +281,9 @@ test("dashboard: sidebar menu and home cards match the reference exactly", () =>
   const html = readFileSync(join(pub, "dashboard.html"), "utf8");
   const menu = [...html.matchAll(/<a href="#\/[a-z-]+" data-route="([a-z-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(menu, ["dashboard", "trade", "academy", "analysis", "outlook", "ratings", "tools", "webinars", "free-education"]);
-  const labels = [...html.matchAll(/data-route="[a-z-]+"[^>]*><svg[\s\S]*?<\/svg>([^<]+)<\/a>/g)].map((m) => m[1]);
+  const labels = [...html.matchAll(/data-route="[a-z-]+"[^>]*>(?:<span class="num">\d+<\/span>)?<svg[\s\S]*?<\/svg>([^<]+)<\/a>/g)].map((m) => m[1]);
   assert.deepEqual(labels, ["Dashboard", "Trade", "Academy", "Analysis", "Outlook", "Ratings", "Tools", "Webinars", "Free Education"]);
-  const cardTitles = [...html.matchAll(/<article class="card theme-[a-z]+">[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  const cardTitles = [...html.matchAll(/<article class="card">[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1]);
   assert.deepEqual(cardTitles, ["Academy", "Analysis", "Outlook", "Ratings", "Trade", "Tools"]);
   for (const btn of ["Jelajahi Academy", "Buka Katalog Analysis", "Lihat Outlook Terbaru", "Lihat Ratings", "Jelajahi Trade", "Buka Tools"]) {
     assert.ok(html.includes(btn), btn);
@@ -291,7 +291,9 @@ test("dashboard: sidebar menu and home cards match the reference exactly", () =>
   for (const desc of ["Pelajari dasar-dasar ekonomi", "Bedah mendalam saham pilihan", "Update makroekonomi mingguan", "Rating saham pilihan", "Akses komunitas", "Indikator dan alat bantu analisis untuk timing pasar"]) {
     assert.ok(html.includes(desc), desc);
   }
-  assert.match(html, /MENU/);
+  assert.match(html, /NAVIGASI/);
+  assert.ok(!html.includes("Outlier"), "rebranded: no Outlier brand left in the dashboard");
+  assert.ok(!html.includes('class="card theme-'), "all-black cards: no per-card colour themes");
   for (const view of ["trade", "academy", "analysis", "outlook", "ratings", "tools", "webinars", "free-education"]) {
     assert.ok(html.includes(`data-view="${view}"`), `view ${view}`);
   }

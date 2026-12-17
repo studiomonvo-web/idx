@@ -1,4 +1,4 @@
-// Outlier Insight dashboard: hash routing over the 9 sidebar menus, profile
+// idx dashboard: hash routing over the 9 sidebar menus, profile
 // in localStorage, market data from the same /api/* envelopes as idx, and
 // email-marketing/Telegram actions against /api/outlier/* (Resend + Bot API
 // keys stay server-side; this page only ever sees "configured" booleans).
@@ -31,9 +31,9 @@ function profile() {
 }
 function paintProfile() {
   const p = profile();
-  const name = p.name || "Pengguna Outlier";
+  const name = p.name || "Pengguna idx";
   $("whoName").textContent = name;
-  $("whoEmail").textContent = p.email || "pengguna@outlierinsight.id";
+  $("whoEmail").textContent = p.email || "pengguna@idx.id";
   $("avatar").textContent = name.trim().charAt(0).toUpperCase() || "O";
   $("greetName").textContent = name.split(" ")[0];
 }

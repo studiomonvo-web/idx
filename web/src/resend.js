@@ -1,10 +1,10 @@
-// Resend client for Outlier Insight email marketing. No SDK: the Worker
+// Resend client for idx email marketing. No SDK: the Worker
 // calls https://api.resend.com directly so the key stays a Worker secret
 // (RESEND_API_KEY) and nothing is bundled into the browser.
 //
 // Configure (wrangler secret put / .dev.vars):
 //   RESEND_API_KEY   re_... key from resend.com/api-keys
-//   RESEND_FROM      verified sender, e.g. "Outlier Insight <hello@outlierinsight.id>"
+//   RESEND_FROM      verified sender, e.g. "idx <hello@outlierinsight.id>"
 //                    (defaults to onboarding@resend.dev, Resend's sandbox sender)
 //   RESEND_AUDIENCE_ID  optional Resend audience id; confirmed subscribers are
 //                    also created as contacts there when it is set.
@@ -20,7 +20,7 @@ export function resendConfigured(env) {
 }
 
 export function fromAddress(env) {
-  return env?.RESEND_FROM || "Outlier Insight <onboarding@resend.dev>";
+  return env?.RESEND_FROM || "idx <onboarding@resend.dev>";
 }
 
 export async function resendFetch(env, path, init = {}, fetchImpl = fetch) {

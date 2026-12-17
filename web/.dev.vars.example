@@ -1,18 +1,18 @@
-# Outlier Insight — copy to .dev.vars for `wrangler dev` (never commit .dev.vars).
+# idx dashboard — copy to .dev.vars for `wrangler dev` (never commit .dev.vars).
 # Production: `wrangler secret put <NAME>` (or dashboard). Keys never reach the browser.
 
 # Resend (https://resend.com → API Keys). Sender domain must be verified in Resend
 # before RESEND_FROM can use your own domain; onboarding@resend.dev only sends to
 # the account owner.
 RESEND_API_KEY=re_xxxxxxxxxxxx
-RESEND_FROM=Outlier Insight <hello@outlierinsight.id>
-RESEND_REPLY_TO=hello@outlierinsight.id
+RESEND_FROM=idx <hello@yourdomain.id>
+RESEND_REPLY_TO=hello@yourdomain.id
 # Optional: mirror confirmed subscribers into a Resend Audience.
 RESEND_AUDIENCE_ID=
 
 # Telegram bot (@BotFather → /newbot). Username without @.
 TELEGRAM_BOT_TOKEN=123456789:AAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-TELEGRAM_BOT_USERNAME=outlierinsight_bot
+TELEGRAM_BOT_USERNAME=idx_bot
 TELEGRAM_WEBHOOK_SECRET=change-me-long-random-string
 TELEGRAM_ADMIN_CHAT_ID=123456789
 

@@ -34,7 +34,7 @@ PUBLIC_HOST = "ihsg.midoriresearch.com"
 # Secrets are NEVER vars: set them with `wrangler secret put` (or .dev.vars locally):
 #   RESEND_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, TELEGRAM_ADMIN_CHAT_ID
 # Non-secret sender/bot settings live here:
-RESEND_FROM = "Outlier Insight <onboarding@resend.dev>"
+RESEND_FROM = "idx <onboarding@resend.dev>"
 # RESEND_AUDIENCE_ID = ""        # optional Resend audience; confirmed subscribers mirror into it
 # TELEGRAM_BOT_USERNAME = ""     # e.g. "outlierinsight_bot" -> https://t.me/outlierinsight_bot
 # OUTLIER_APP_URL = "https://ihsg.midoriresearch.com"

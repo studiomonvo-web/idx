@@ -1,4 +1,4 @@
-# Outlier Insight dashboard, Resend & Telegram
+# idx dashboard, Resend & Telegram
 
 The dashboard at `/dashboard` (sidebar: Dashboard, Trade, Academy, Analysis,
 Outlook, Ratings, Tools, Webinars, Free Education) sits on this Worker. Market

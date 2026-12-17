@@ -1,4 +1,4 @@
-// Outlier Insight backend: email marketing via Resend, Telegram bot,
+// idx backend: email marketing via Resend, Telegram bot,
 // webinar registrations and the admin campaign API. Served under
 // /api/outlier/* (worker.js routes POST there; every other /api path stays
 // GET-only). Keys never leave the Worker: the browser only sees
@@ -63,8 +63,8 @@ export function appUrl(env, request) {
 
 export function publicConfig(env) {
   return {
-    brand: "Outlier Insight",
-    resend: { configured: resendConfigured(env), from: env?.RESEND_FROM || "Outlier Insight <onboarding@resend.dev>" },
+    brand: "idx",
+    resend: { configured: resendConfigured(env), from: env?.RESEND_FROM || "idx <onboarding@resend.dev>" },
     telegram: { configured: telegramConfigured(env), botUrl: botUrl(env), botUsername: env?.TELEGRAM_BOT_USERNAME ? String(env.TELEGRAM_BOT_USERNAME).replace(/^@/, "") : null },
     dashboardPath: "/dashboard",
   };
@@ -72,19 +72,19 @@ export function publicConfig(env) {
 
 const wrap = (title, inner, unsubUrl) => `<!doctype html><html lang="id"><body style="margin:0;background:#050505;color:#e5e7eb;font-family:Arial,Helvetica,sans-serif">
 <div style="max-width:640px;margin:0 auto;padding:32px 24px">
-<p style="color:#22d3ee;font-weight:bold;letter-spacing:.08em;margin:0 0 4px">OUTLIER INSIGHT</p>
+<p style="color:#4ade80;font-weight:bold;letter-spacing:.08em;margin:0 0 4px">IDX</p>
 ${title ? `<h1 style="font-size:24px;margin:8px 0 16px;color:#fff">${title}</h1>` : ""}
 ${inner}
 <hr style="border:none;border-top:1px solid #263241;margin:32px 0 16px">
-<p style="font-size:12px;color:#8a94a3">Kamu menerima email ini dari Outlier Insight (idx oleh Midori Research).
-<a href="${escapeHtml(unsubUrl)}" style="color:#22d3ee">Berhenti berlangganan</a></p>
+<p style="font-size:12px;color:#8a94a3">Kamu menerima email ini dari idx (idx oleh Midori Research).
+<a href="${escapeHtml(unsubUrl)}" style="color:#4ade80">Berhenti berlangganan</a></p>
 </div></body></html>`;
 
 export function confirmationHtml({ name, confirmUrl, unsubUrl }) {
   return wrap("Konfirmasi langganan kamu",
     `<p>Halo${name ? ` ${escapeHtml(name)}` : ""},</p>
-<p>Satu langkah lagi: konfirmasi alamat email ini untuk menerima Outlook mingguan, rating saham pilihan, dan info webinar dari Outlier Insight.</p>
-<p><a href="${escapeHtml(confirmUrl)}" style="display:inline-block;background:#0891b2;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:bold">Konfirmasi langganan</a></p>
+<p>Satu langkah lagi: konfirmasi alamat email ini untuk menerima Outlook mingguan, rating saham pilihan, dan info webinar dari idx.</p>
+<p><a href="${escapeHtml(confirmUrl)}" style="display:inline-block;background:#4ade80;color:#04150a;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:bold">Konfirmasi langganan</a></p>
 <p style="font-size:13px;color:#8a94a3">Tautan tidak bekerja? Salin alamat ini ke browser:<br>${escapeHtml(confirmUrl)}</p>`, unsubUrl);
 }
 
@@ -132,13 +132,13 @@ async function subscribe(env, request, body) {
   const unsubUrl = `${base}/api/outlier/unsubscribe?token=${row.unsub_token}`;
   const sent = await sendEmail(env, {
     to: email,
-    subject: "Konfirmasi langganan Outlier Insight",
+    subject: "Konfirmasi langganan idx",
     html: confirmationHtml({ name, confirmUrl, unsubUrl }),
-    text: `Halo${name ? ` ${name}` : ""},\n\nKonfirmasi langganan Outlier Insight: ${confirmUrl}\n\nTidak mau berlangganan? Abaikan email ini, atau berhenti: ${unsubUrl}`,
+    text: `Halo${name ? ` ${name}` : ""},\n\nKonfirmasi langganan idx: ${confirmUrl}\n\nTidak mau berlangganan? Abaikan email ini, atau berhenti: ${unsubUrl}`,
     tags: ["confirmation"],
   });
   const mirror = existing ? { ok: false, skipped: true, reason: "existing_subscriber" } : await createAudienceContact(env, { email, name }).catch((e) => ({ ok: false, error: String(e?.message || e) }));
-  if (!existing) await notifyAdmin(env, `Subscriber baru Outlier Insight: ${email}${name ? ` (${name})` : ""} via ${source}. Email konfirmasi: ${sent.ok ? "terkirim (Resend)" : sent.reason || sent.error || "gagal"}.`).catch(() => {});
+  if (!existing) await notifyAdmin(env, `Subscriber baru idx: ${email}${name ? ` (${name})` : ""} via ${source}. Email konfirmasi: ${sent.ok ? "terkirim (Resend)" : sent.reason || sent.error || "gagal"}.`).catch(() => {});
   return envelope("idx.outlier.subscribe.v1", {
     subscriber: subscriberPublic(row),
     email_status: sent.ok ? "sent" : sent.skipped ? "not_configured" : "failed",
@@ -189,8 +189,8 @@ async function registerWebinar(env, body) {
     .bind(name, email, topic, String(body.source || "webinars").slice(0, 60), now).run();
   const sent = await sendEmail(env, {
     to: email,
-    subject: "Kamu terdaftar di webinar Outlier Insight",
-    text: `Halo ${name},\n\nPendaftaran webinar${topic ? ` "${topic}"` : ""} tercatat untuk ${email}. Jadwal final, tautan ruang, dan materi dikirim lewat email ini dan Telegram Outlier Insight sebelum acara.\n\nSampai bertemu,\nOutlier Insight`,
+    subject: "Kamu terdaftar di webinar idx",
+    text: `Halo ${name},\n\nPendaftaran webinar${topic ? ` "${topic}"` : ""} tercatat untuk ${email}. Jadwal final, tautan ruang, dan materi dikirim lewat email ini dan Telegram idx sebelum acara.\n\nSampai bertemu,\nidx`,
     tags: ["webinar"],
   });
   await notifyAdmin(env, `Pendaftar webinar baru: ${name} <${email}>${topic ? ` — ${topic}` : ""}.`).catch(() => {});
@@ -222,7 +222,7 @@ async function telegramWebhook(env, request, body) {
   const base = appUrl(env, request);
   if (command === "start") {
     await upsertChat({ status: "active" });
-    reply = `Halo${msg.from?.first_name ? ` ${msg.from.first_name}` : ""}, selamat datang di Outlier Insight.\n\nDashboard: ${base}/dashboard\nKetik /subscribe <email> untuk ikut Outlook mingguan via email, atau /help untuk semua perintah.`;
+    reply = `Halo${msg.from?.first_name ? ` ${msg.from.first_name}` : ""}, selamat datang di idx.\n\nDashboard: ${base}/dashboard\nKetik /subscribe <email> untuk ikut Outlook mingguan via email, atau /help untuk semua perintah.`;
   } else if (command === "subscribe") {
     const email = validEmail(args);
     if (!email) reply = "Format: /subscribe namakamu@email.com";
@@ -244,7 +244,7 @@ async function telegramWebhook(env, request, body) {
     await upsertChat({});
     reply = `Chat ID kamu: ${chatId}`;
   } else if (command === "help" || command === "outlook" || command === "ratings") {
-    reply = `Outlier Insight — ${base}/dashboard\n\n/start mulai\n/subscribe <email> ikut email mingguan\n/stop berhenti\n/id chat id kamu\n\nMenu: Dashboard, Trade, Academy, Analysis, Outlook, Ratings, Tools, Webinars, Free Education.`;
+    reply = `idx — ${base}/dashboard\n\n/start mulai\n/subscribe <email> ikut email mingguan\n/stop berhenti\n/id chat id kamu\n\nMenu: Dashboard, Trade, Academy, Analysis, Outlook, Ratings, Tools, Webinars, Free Education.`;
   } else if (command === null && msg.text) {
     await upsertChat({});
     reply = "Ketik /help untuk perintah yang tersedia.";
@@ -368,13 +368,13 @@ export async function routeOutlier(env, request, url) {
       case "POST /admin/resend/test": {
         const to = validEmail(body.to);
         if (!to) throw usage(`invalid email "${body.to}"`);
-        const r = await sendEmail(env, { to, subject: "Test Resend — Outlier Insight", text: "Email test dari Outlier Insight. Resend terhubung dan pengiriman berfungsi.", tags: ["test"] });
+        const r = await sendEmail(env, { to, subject: "Test Resend — idx", text: "Email test dari idx. Resend terhubung dan pengiriman berfungsi.", tags: ["test"] });
         return envelope("idx.outlier.resend.test.v1", { to, ...r }, { provider: "resend", warnings: r.ok ? [] : [r.skipped ? "RESEND_API_KEY belum diatur (wrangler secret put RESEND_API_KEY)." : `Resend menolak: ${r.error}`] });
       }
       case "POST /admin/telegram/test": {
         const chatId = String(body.chat_id || env?.TELEGRAM_ADMIN_CHAT_ID || "");
         if (!chatId) throw usage("chat_id required (or set TELEGRAM_ADMIN_CHAT_ID)");
-        const r = await sendMessage(env, chatId, "Test Telegram — Outlier Insight terhubung ke bot ini.");
+        const r = await sendMessage(env, chatId, "Test Telegram — idx terhubung ke bot ini.");
         return envelope("idx.outlier.telegram.test.v1", { chat_id: chatId, ...r }, { provider: "telegram", warnings: r.ok ? [] : [r.skipped ? "TELEGRAM_BOT_TOKEN belum diatur (wrangler secret put TELEGRAM_BOT_TOKEN)." : `Telegram menolak: ${r.error}`] });
       }
       case "POST /admin/telegram/set-webhook": {

@@ -158,7 +158,7 @@ Cloudflare Worker behind **https://ihsg.midoriresearch.com**.
   as `stale` with a warning giving its time.
 - Secrets: `ADMIN_TOKEN` (`wrangler secret put`) lets a maintainer force a
   refresh with `/api/refresh?token=…`.
-- Outlier Insight dashboard (`public/dashboard.html|css|js`, at `/dashboard`):
+- idx dashboard (`public/dashboard.html|css|js`, at `/dashboard`, all-black rebrand):
   the black 9-menu shell (Dashboard, Trade, Academy, Analysis, Outlook,
   Ratings, Tools, Webinars, Free Education) over the same `/api/*` data.
   Email marketing is real: `src/resend.js` sends confirmation/campaign mail
